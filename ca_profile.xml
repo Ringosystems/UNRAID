@@ -1,0 +1,11 @@
+<CommunityApplications>
+  <Profile>
+    Ringo publishes self-hosted Docker templates for Unraid, maintained by RingoSystems
+    Heavy Industries. Each app ships sane defaults and full configuration guidance. Use each
+    app's linked support page or its project repository for help.
+  </Profile>
+  <Icon>https://github.com/Ringosystems.png</Icon>
+  <WebPage>https://github.com/Ringosystems/UNRAID</WebPage>
+  <!-- Feed-level support landing. Swap for a dedicated Unraid forum thread if you create one. -->
+  <Forum>https://github.com/Ringosystems/UNRAID/issues</Forum>
+</CommunityApplications>

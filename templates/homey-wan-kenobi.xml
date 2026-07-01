@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<!--
+  Unraid Community Applications template for Homey-Wan-Kenobi MCP.
+  Part of the Ringosystems/UNRAID CA feed (published under the "Ringo" repo).
+
+  Synthesized from the project README + docker-compose.yml (the repo ships no
+  prebuilt Unraid template). Runs the streamable-http service; attach an MCP
+  client to http://<host>:8000/mcp. The container is stateless (no volumes);
+  ExtraParams mirrors the project's compose hardening (read-only rootfs + tmpfs,
+  dropped caps, no-new-privileges, memory/PID limits). Clear ExtraParams if your
+  host does not permit a read-only root filesystem.
+-->
+<Container version="2">
+  <Name>Homey-Wan-Kenobi-MCP</Name>
+  <Repository>ghcr.io/ringosystems/homey-wan-kenobi:latest</Repository>
+  <Registry>https://github.com/Ringosystems/Homey-Wan-Kenobi-MCP/pkgs/container/homey-wan-kenobi</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Ringosystems/Homey-Wan-Kenobi-MCP/issues</Support>
+  <Project>https://github.com/Ringosystems/Homey-Wan-Kenobi-MCP</Project>
+  <Overview>Self-hosted Model Context Protocol (MCP) server for Homey Pro smart home control. Exposes 60 tools and 3 knowledge prompts for device and zone control, standard and Advanced Flow authoring, energy and Insights analysis, Z-Wave and Zigbee mesh diagnostics, app usage analysis, and Homey infrastructure operations, over stdio or streamable-HTTP with no cloud broker and no paid AI-plan requirement. Runs on a hardened non-root node:22-alpine image. Requires a Homey Pro reachable on your LAN plus a local API key (create one at my.homey.app under Settings, API Keys). After starting, attach an MCP client to http://[IP]:[PORT:8000]/mcp. Independent project, not affiliated with or endorsed by Athom.</Overview>
+  <Category>HomeAutomation: Tools: Network:Management</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/Ringosystems/UNRAID/main/templates/homey-wan-kenobi.xml</TemplateURL>
+  <Icon>https://github.com/Ringosystems.png</Icon>
+  <ExtraParams>--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true --memory 256m --pids-limit 128</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Description>Independent, self-hosted MCP server for Homey Pro: 60 tools and 3 prompts for device/zone control, standard and Advanced Flow authoring, energy and Insights analysis, Z-Wave/Zigbee diagnostics, app usage analysis, and infrastructure ops, over stdio or streamable-HTTP. Not affiliated with Athom.</Description>
+  <Networking>
+    <Mode>bridge</Mode>
+    <Publish>
+      <Port>
+        <HostPort>8000</HostPort>
+        <ContainerPort>8000</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data/>
+  <!-- Env vars are defined canonically by the <Config Type="Variable"> entries below. -->
+  <Environment/>
+
+  <!-- Port -->
+  <Config Name="MCP HTTP Port" Target="8000" Default="8000" Mode="tcp" Description="Host port for the MCP streamable-http endpoint (served at /mcp)." Type="Port" Display="always" Required="true" Mask="false">8000</Config>
+
+  <!-- Required Homey connection -->
+  <Config Name="HOMEY_ADDRESS" Target="HOMEY_ADDRESS" Default="" Mode="" Description="Base URL of your Homey Pro local API, e.g. http://192.168.1.50 . Must be reachable from this container." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="HOMEY_TOKEN" Target="HOMEY_TOKEN" Default="" Mode="" Description="Homey local API key. Create one at my.homey.app under Settings, API Keys." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+
+  <!-- Transport (leave as-is for the HTTP service) -->
+  <Config Name="MCP_TRANSPORT" Target="MCP_TRANSPORT" Default="streamable-http" Mode="" Description="Leave as streamable-http for the persistent HTTP service. Set to stdio only if a client launches the container itself." Type="Variable" Display="advanced" Required="true" Mask="false">streamable-http</Config>
+</Container>
